@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suhail Akhtar | OFF/BEAT A4 Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ea2127;
+            --black: #080808;
+            --dark: #121212;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #222; /* Preview background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .a4-page {
+            width: 210mm;
+            height: 297mm;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Decorative Watermark */
+        .watermark {
+            position: absolute;
+            font-size: 160px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(234, 33, 39, 0.05);
+            top: 25%;
+            left: -10%;
+            transform: rotate(-35deg);
+            z-index: 0;
+            pointer-events: none;
+            line-height: 0.8;
+            white-space: nowrap;
+        }
+        
+        .watermark-2 {
+            position: absolute;
+            font-size: 200px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.02);
+            bottom: -5%;
+            right: -10%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Top Bar */
+        .top-brand {
+            position: absolute;
+            top: 6mm;
+            left: 12mm;
+            z-index: 5;
+        }
+        .boat-logo-svg {
+            width: 25mm;
+            height: auto;
+        }
+        .boat-logo-svg path.boat-white { fill: #ffffff; opacity: 0.3; }
+        .boat-logo-svg path.boat-red { fill: var(--red); opacity: 0.8; }
+
+        /* Header section */
+        .header {
+            display: flex;
+            padding: 16mm 12mm 6mm;
+            z-index: 2;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .name-area {
+            flex: 1;
+        }
+
+        .name-area h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 48px;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            text-shadow: 3px 3px 0 var(--red);
+            margin-bottom: 6px;
+        }
+
+        .name-area .title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--red);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .image-area {
+            width: 38mm;
+            height: 38mm;
+            border-radius: 50%;
+            border: 3px solid var(--red);
+            box-shadow: 0 0 25px rgba(234, 33, 39, 0.4);
+            overflow: hidden;
+            flex-shrink: 0;
+            margin-left: 8mm;
+        }
+
+        .image-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1); /* slight zoom */
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: var(--red);
+            padding: 4mm 12mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .contact-bar a, .contact-bar span {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-bar svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--white);
+        }
+
+        /* Main Content Columns */
+        .content {
+            display: flex;
+            flex: 1;
+            padding: 8mm 12mm;
+            gap: 10mm;
+            z-index: 2;
+        }
+
+        .col-left {
+            width: 38%;
+            display: flex;
+            flex-direction: column;
+            gap: 7mm;
+        }
+
+        .col-right {
+            width: 62%;
+            display: flex;
+            flex-direction: column;
+            gap: 7mm;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4mm;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 10px;
+            background: var(--red);
+            transform: rotate(45deg);
+        }
+
+        /* Left Col: Skills */
+        .skill-group {
+            margin-bottom: 4mm;
+        }
+        .skill-title {
+            font-size: 9px;
+            color: var(--red);
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2mm;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .skill-tag {
+            font-size: 8.5px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 3px 6px;
+            border-radius: 2px;
+            font-weight: 600;
+            color: #ddd;
+        }
+        .skill-tag.highlight {
+            background: rgba(234, 33, 39, 0.15);
+            border-color: var(--red);
+            color: var(--white);
+        }
+
+        /* Left Col: Education & Achievements */
+        .ed-item {
+            margin-bottom: 4mm;
+        }
+        .ed-deg {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 11px;
+            color: var(--white);
+            margin-bottom: 1px;
+        }
+        .ed-sch {
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 1px;
+        }
+        .ed-date {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        .achieve-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2mm;
+        }
+        .achieve-list li {
+            font-size: 9.5px;
+            color: #ccc;
+            line-height: 1.4;
+            display: flex;
+            gap: 6px;
+        }
+        .achieve-list li::before {
+            content: '→';
+            color: var(--red);
+            font-weight: 900;
+        }
+        .achieve-list strong {
+            color: var(--white);
+        }
+
+        /* Right Col: Experience */
+        .exp-item {
+            margin-bottom: 6mm;
+            position: relative;
+            padding-left: 4mm;
+            border-left: 2px solid rgba(234, 33, 39, 0.3);
+        }
+        .exp-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 2px;
+            width: 6px;
+            height: 6px;
+            background: var(--red);
+            border-radius: 50%;
+        }
+        .exp-role {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--red);
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+        .exp-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+        .exp-comp {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .exp-date {
+            font-size: 8.5px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.08);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: #ccc;
+            text-transform: uppercase;
+        }
+        .exp-desc {
+            font-size: 9.5px;
+            color: #bbb;
+            line-height: 1.5;
+        }
+        .exp-desc strong {
+            color: var(--white);
+        }
+
+        /* Right Col: Projects */
+        .proj-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 4mm;
+        }
+        .proj-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 4mm;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .proj-card:nth-child(even) {
+            border-left: 3px solid var(--red);
+        }
+        .proj-card:nth-child(odd) {
+            border-left: 3px solid #fff;
+        }
+        .proj-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 11px;
+            color: var(--white);
+            margin-bottom: 2px;
+        }
+        .proj-desc {
+            font-size: 9px;
+            color: #aaa;
+            line-height: 1.4;
+        }
+        .proj-desc strong {
+            color: #ddd;
+        }
+
+        /* Footer */
+        .footer {
+            height: 15mm;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 6px;
+            color: rgba(255,255,255,0.1);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            z-index: 2;
+            background: var(--black);
+        }
+        .footer span {
+            color: var(--red);
+        }
+        
+        .footer-logo {
+            width: 20mm;
+            margin-left: 6px;
+            transform: translateY(2px);
+        }
+        .footer-logo path.boat-white { fill: var(--white); opacity: 1; }
+        .footer-logo path.boat-red { fill: var(--red); opacity: 1; }
+
+        /* --- TOGGLE & WRAPPER STYLES --- */
+        .resume-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .resume-view.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(8,8,8,0.9);
+            padding: 10px 15px;
+            border-radius: 30px;
+            border: 1px solid var(--red);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(234, 33, 39, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--red); }
+        input:checked + .slider:before { transform: translateX(20px); }
+        .toggle-label { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; letter-spacing: 1px; transition: color 0.3s; }
+        .toggle-label.active { color: #fff; }
+
+        /* --- UNHINGED VIBE STYLES --- */
+        .unhinged {
+            background: #000;
+            color: #fff;
+            border: 4px solid var(--red);
+            padding: 8mm 10mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .unhinged::before {
+            content: 'DIET COKE';
+            position: absolute;
+            font-size: 200px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 3px rgba(234, 33, 39, 0.15);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            pointer-events: none;
+            z-index: 0;
+            line-height: 0.8;
+            text-align: center;
+        }
+        .u-header { z-index: 2; position: relative; margin-bottom: 3mm; }
+        .u-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 52px;
+            line-height: 0.85;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 4px 4px 0 var(--red);
+            margin-bottom: 2mm;
+            transform: rotate(-2deg);
+        }
+        .u-subtitle {
+            font-size: 12px;
+            font-weight: 900;
+            background: #eaff00;
+            color: #000;
+            display: inline-block;
+            padding: 6px 15px;
+            transform: rotate(-2deg);
+            box-shadow: 4px 4px 0 var(--red);
+            letter-spacing: 2px;
+        }
+        .u-grid { display: flex; flex-direction: column; gap: 4mm; z-index: 2; position: relative; }
+        .u-block {
+            background: rgba(234, 33, 39, 0.1);
+            border: 3px solid var(--red);
+            padding: 4mm;
+            box-shadow: -6px 6px 0 rgba(234,33,39,0.5);
+            transform: rotate(1deg);
+        }
+        .u-block:nth-child(even) {
+            transform: rotate(-1deg);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #eaff00;
+            box-shadow: 6px 6px 0 rgba(234,255,0,0.5);
+        }
+        .u-block h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+            color: #fff;
+            text-shadow: 2px 2px 0 #000;
+            letter-spacing: 1px;
+        }
+        .u-block p { font-size: 11px; font-weight: 600; color: #eee; line-height: 1.4; }
+        .u-highlight { color: #eaff00; font-weight: 900; text-transform: uppercase; }
+        .u-footer {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 45px;
+            text-align: center;
+            color: var(--red);
+            line-height: 1;
+            z-index: 2;
+            margin-top: auto;
+            text-transform: uppercase;
+        }
+        .u-contact {
+            display: flex;
+            justify-content: space-around;
+            font-size: 11px;
+            font-weight: 900;
+            margin-top: 3mm;
+            padding-top: 3mm;
+            border-top: 3px dashed var(--red);
+            z-index: 2;
+            text-transform: uppercase;
+        }
+        .u-contact a { color: #eaff00; text-decoration: none; }
+
+        @page { size: A4; margin: 0; }
+        @media print {
+            body { background: transparent; padding: 0; margin: 0; }
+            .a4-page { box-shadow: none; width: 210mm; height: 297mm; }
+            .a4-page::after, .unhinged::before { -webkit-text-stroke: 2px rgba(255, 255, 255, 0.04); }
+            .contact-bar, .skill-tag, .exp-item::before, .section-title::before, .exp-date, .proj-card, .u-block, .u-subtitle {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .toggle-container { display: none !important; }
+            .resume-view { display: none !important; }
+            .resume-view.active { display: block !important; }
+        }
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(234, 33, 39, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(234, 33, 39, 0.7);
+        }
+        .download-btn:active { transform: scale(0.95); }
+        .download-btn svg { width: 16px; height: 16px; fill: #fff; }
+        .download-btn.loading { opacity: 0.7; pointer-events: none; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="toggle-container no-print">
+        <span class="toggle-label active" id="labelPro">PROFESSIONAL</span>
+        <label class="switch">
+            <input type="checkbox" id="vibeToggle">
+            <span class="slider"></span>
+        </label>
+        <span class="toggle-label" id="labelOff">OFF/BEAT</span>
+    </div>
+
+    <!-- VIEW 1: PROFESSIONAL -->
+    <div id="view-pro" class="resume-view active">
+        <div class="a4-page">
+        <!-- Watermarks -->
+        <div class="watermark">OFF/BEAT</div>
+        <div class="watermark-2">boAt</div>
+        
+        <div class="top-brand">
+            <svg class="boat-logo-svg" viewBox="0 0 151.8 62.4" xmlns="http://www.w3.org/2000/svg">
+              <path class="boat-white" d="M73.7,22c-3.8-4.4-8.6-6.7-14.4-6.7s-10.6,2.2-14.4,6.7c-3.8,4.4-5.7,9.9-5.7,16.4s1.9,12,5.7,16.3c3.8,4.4,8.7,6.6,14.4,6.6s10.6-2.2,14.4-6.6c3.8-4.4,5.7-9.8,5.7-16.3s-1.9-12-5.7-16.4ZM72.9,38.3c0,4.7-1.3,8.6-3.9,11.7-2.6,3.1-5.7,4.5-9.6,4.5s-7.1-1.5-9.7-4.5c-2.6-3.1-4-7-4-11.7s1.3-8.7,4-11.8c2.6-3.1,5.8-4.6,9.7-4.6s7,1.5,9.6,4.6c2.6,3.1,4,7.1,4,11.7Z"></path>
+              <path class="boat-white" d="M149.7,52.5c-3.3,1.3-6.2,2-8.6,2-3.8,0-4.9-.9-5.2-1.4-.5-.8-1-2.7-1-7.5v-24.4h13.8v-6.1h-13.8V1h-3.3l-4.2,4.7v9.5h-8.3l-6.9,6.1h15.2v29.8c0,3.2,1.3,5.8,3.7,7.6,2.4,1.8,5.3,2.7,8.8,2.7s7-.8,10.6-2.3l.7-.3v-6.9l-1.6.6Z"></path>
+              <path class="boat-red" d="M93.1,15.5l-18,45.6h15.1l-4.2-9.5h28.9l-3.9,9.5h14.4l-17.9-45.6h-14.4ZM91.9,50.7l9-25.5,7.3,20.1-16.3,5.4Z"></path>
+              <path class="boat-white" d="M18.2,15.2c-4.6.1-8.5,1.6-11.7,4.4V5.8S3.3,1,3.3,1H0v56.9l.7.3c4.6,2,9.2,3,14.2,3,7.4,0,12.8-2.1,16.8-6.5,4.1-4.5,6.1-10.7,6.1-18.4s-1.9-11.1-5.8-15.5c-3.3-3.7-9.7-5.8-13.7-5.7ZM31.7,36.8c-.1,5.4-1.9,10.6-4.5,13.1-2.7,3-7.3,4.7-12.5,4.7s-5.4-.2-8.2-1.2v-26c4.5-5.5,8.5-6.2,12.2-6.1,3.9,0,6.7,1.4,9.4,4.5.4.5,4,4.9,3.7,11Z"></path>
+            </svg>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="name-area">
+                <h1>SUHAIL<br>AKHTAR</h1>
+                <div class="title">Software Developer &bull; AI / ML / LLM Systems</div>
+            </div>
+            <div class="image-area">
+                <img src="hero_image.png" alt="Suhail boAt Vibe">
+            </div>
+        </div>
+
+        <!-- CONTACT BAR -->
+        <div class="contact-bar">
+            <span>
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Bhopal
+            </span>
+            <a href="tel:+916388805882">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                +91 6388805882
+            </a>
+            <a href="mailto:suhail.akhtar.tech@gmail.com">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                suhail.akhtar.tech@gmail.com
+            </a>
+            <a href="https://github.com/tsilentk">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                tsilentk
+            </a>
+            <a href="https://linkedin.com/in/suhail-akhtar-75895a266">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.16-3.8c-1.06 0-1.84.52-2.16 1.14v-1h-2.14v9h2.14v-4.95c0-.66.19-1.24.86-1.24.66 0 .86.58.86 1.24v4.95h2.1zM5.38 8.29h2.14v9H5.38v-9zM6.46 5.17A1.24 1.24 0 0 0 5.21 6.4a1.24 1.24 0 0 0 1.25 1.22 1.24 1.24 0 0 0 1.25-1.22 1.24 1.24 0 0 0-1.25-1.23z"/></svg>
+                suhail-akhtar
+            </a>
+            <a href="https://instagram.com/tsilentk">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                @tsilentk
+            </a>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            
+            <!-- LEFT COLUMN -->
+            <div class="col-left">
+                
+                <div>
+                    <div class="section-title">The Tools</div>
+                    
+                    <div class="skill-group">
+                        <div class="skill-title">Gen AI & Agents</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag highlight">LLMs</span>
+                            <span class="skill-tag highlight">RAG</span>
+                            <span class="skill-tag highlight">LangChain</span>
+                            <span class="skill-tag highlight">LangGraph</span>
+                            <span class="skill-tag">Prompt Eng</span>
+                            <span class="skill-tag">Pinecone</span>
+                            <span class="skill-tag">ChromaDB</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <div class="skill-title">Backend & Code</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag highlight">FastAPI</span>
+                            <span class="skill-tag">Django REST</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">API Dev</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-title">AI / ML / Data</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">NLP</span>
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">Matplotlib</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-title">Familiar Tech</div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">OpenCV</span>
+                            <span class="skill-tag">YOLO</span>
+                            <span class="skill-tag">Raspberry Pi</span>
+                            <span class="skill-tag">IoT</span>
+                            <span class="skill-tag">Git / GitHub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">Academics</div>
+                    <div class="ed-item">
+                        <div class="ed-deg">B.Tech in Computer Science</div>
+                        <div class="ed-sch">All Saints College of Technology</div>
+                        <div class="ed-date">Class of 2026</div>
+                    </div>
+                    <div class="ed-item">
+                        <div class="ed-deg">Higher Secondary (PCM)</div>
+                        <div class="ed-sch">Mahatma Gandhi Inter College</div>
+                        <div class="ed-date">2020 – 2022</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">Trophies</div>
+                    <ul class="achieve-list">
+                        <li><span>Secured <strong>1st Prize</strong> in <strong>3 consecutive</strong> district-level technical paper presentations.</span></li>
+                        <li><span>Secured <strong>2nd Prize</strong> in <strong>2</strong> district-level project model showcases.</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="col-right">
+                
+                <div>
+                    <div class="section-title">The Hustle</div>
+                    
+                    <div class="exp-item">
+                        <div class="exp-meta">
+                            <div class="exp-comp">Affy Cloud IT Solutions</div>
+                            <div class="exp-date">Jun 2024 – Present</div>
+                        </div>
+                        <div class="exp-role">Software Developer (AI / ML)</div>
+                        <div class="exp-desc">
+                            Engineered <strong>production-ready AI applications</strong> using modular <strong>LangChain + FastAPI</strong> pipelines. Implemented scalable <strong>RAG systems</strong> with Pinecone & ChromaDB. Built robust REST backends to support real-time, low-latency AI interactions.
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-meta">
+                            <div class="exp-comp">Affy Cloud IT Solutions</div>
+                            <div class="exp-date">Project Leadership</div>
+                        </div>
+                        <div class="exp-role">Technical Lead — Multi-Agent AI</div>
+                        <div class="exp-desc">
+                            Led a <strong>12-member cross-functional team</strong> (AI, Backend, Frontend). Defined system architecture and delivered a fully functional <strong>modular agent workflow prototype</strong>, directing complex cross-domain API integrations.
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">What I've Built</div>
+                    <div class="proj-grid">
+                        
+                        <div class="proj-card">
+                            <div class="proj-title">AI Voice Calling Agent (ElevenLabs)</div>
+                            <div class="proj-desc">
+                                Built <strong>autonomous conversational voice agents</strong> for real estate & booking. Agents capture leads, close deals, and generate summaries, managed via a <strong>bulk-calling dashboard</strong>.
+                            </div>
+                        </div>
+
+                        <div class="proj-card">
+                            <div class="proj-title">AI Investment Analysis Platform</div>
+                            <div class="proj-desc">
+                                Automated <strong>private equity due diligence</strong>. Engineered an <strong>LLM-powered research pipeline</strong> for NDA processing, financial analysis, and comprehensive company evaluation.
+                            </div>
+                        </div>
+
+                        <div class="proj-card">
+                            <div class="proj-title">RAG-Based AI System & Chatbot</div>
+                            <div class="proj-desc">
+                                Engineered intelligent document extraction using <strong>LangGraph</strong> and vector retrieval. Supported by an end-to-end <strong>FastAPI backend</strong> and real-time chat interface.
+                            </div>
+                        </div>
+
+                        <div class="proj-card">
+                            <div class="proj-title">Clinical Note Generator</div>
+                            <div class="proj-desc">
+                                Automated medical documentation using a <strong>Speech-to-Text + LLM pipeline</strong>. Designed strict prompt templates to ensure consistent, reliable clinical reports.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            DO WHAT FLOATS YOUR 
+            <svg class="boat-logo-svg footer-logo" viewBox="0 0 151.8 62.4" xmlns="http://www.w3.org/2000/svg">
+              <path class="boat-white" d="M73.7,22c-3.8-4.4-8.6-6.7-14.4-6.7s-10.6,2.2-14.4,6.7c-3.8,4.4-5.7,9.9-5.7,16.4s1.9,12,5.7,16.3c3.8,4.4,8.7,6.6,14.4,6.6s10.6-2.2,14.4-6.6c3.8-4.4,5.7-9.8,5.7-16.3s-1.9-12-5.7-16.4ZM72.9,38.3c0,4.7-1.3,8.6-3.9,11.7-2.6,3.1-5.7,4.5-9.6,4.5s-7.1-1.5-9.7-4.5c-2.6-3.1-4-7-4-11.7s1.3-8.7,4-11.8c2.6-3.1,5.8-4.6,9.7-4.6s7,1.5,9.6,4.6c2.6,3.1,4,7.1,4,11.7Z"></path>
+              <path class="boat-white" d="M149.7,52.5c-3.3,1.3-6.2,2-8.6,2-3.8,0-4.9-.9-5.2-1.4-.5-.8-1-2.7-1-7.5v-24.4h13.8v-6.1h-13.8V1h-3.3l-4.2,4.7v9.5h-8.3l-6.9,6.1h15.2v29.8c0,3.2,1.3,5.8,3.7,7.6,2.4,1.8,5.3,2.7,8.8,2.7s7-.8,10.6-2.3l.7-.3v-6.9l-1.6.6Z"></path>
+              <path class="boat-red" d="M93.1,15.5l-18,45.6h15.1l-4.2-9.5h28.9l-3.9,9.5h14.4l-17.9-45.6h-14.4ZM91.9,50.7l9-25.5,7.3,20.1-16.3,5.4Z"></path>
+              <path class="boat-white" d="M18.2,15.2c-4.6.1-8.5,1.6-11.7,4.4V5.8S3.3,1,3.3,1H0v56.9l.7.3c4.6,2,9.2,3,14.2,3,7.4,0,12.8-2.1,16.8-6.5,4.1-4.5,6.1-10.7,6.1-18.4s-1.9-11.1-5.8-15.5c-3.3-3.7-9.7-5.8-13.7-5.7ZM31.7,36.8c-.1,5.4-1.9,10.6-4.5,13.1-2.7,3-7.3,4.7-12.5,4.7s-5.4-.2-8.2-1.2v-26c4.5-5.5,8.5-6.2,12.2-6.1,3.9,0,6.7,1.4,9.4,4.5.4.5,4,4.9,3.7,11Z"></path>
+            </svg>
+        </div>
+        </div>
+    </div> <!-- END VIEW PRO -->
+
+    <!-- VIEW 2: UNHINGED OFF/BEAT -->
+    <div id="view-unhinged" class="resume-view">
+        <div class="a4-page unhinged">
+            <div class="u-header">
+                <div class="u-title">SUHAIL<br>AKHTAR</div>
+                <div class="u-subtitle">MAIN CHARACTER ENERGY SINCE '03</div>
+            </div>
+
+            <!-- Creative vibes image -->
+            <div style="z-index:2; position:relative; text-align:center; margin: 2mm 0;">
+                <img src="unhinged_vibes.png" alt="vibes" style="width: 100%; max-height: 55mm; object-fit: contain; border-radius: 8px; border: 3px solid var(--red); box-shadow: 0 0 30px rgba(234,33,39,0.3);">
+            </div>
+
+            <div class="u-grid">
+                <div class="u-block">
+                    <h2>WHO AM I? GLAD YOU ASKED</h2>
+                    <p>i'm that guy who taught machines to talk, think, and lowkey <span class="u-highlight">replace your job</span>. no cap. i build things that make people go "bro HOW". been doing this since before it was cool. currently running on <span class="u-highlight">Diet Coke</span> and delusion and honestly? it's working.</p>
+                </div>
+
+                <div class="u-block">
+                    <h2>THE PLOT ARMOR IS CRAZY</h2>
+                    <p>won <span class="u-highlight">1st place THREE times in a row</span> at competitions. like... back to back to back. the main character arc is real fr fr.<br><br>
+                    also grabbed <span class="u-highlight">2nd place TWICE</span> because even when i'm not winning, i'm almost winning. consistency queen tbh.</p>
+                </div>
+
+                <div class="u-block">
+                    <h2>WHY OFF/BEAT THO?</h2>
+                    <p>because i'm literally <span class="u-highlight">built different</span>. i don't do boring. i don't do "safe". i build stuff that slaps, lead teams like it's a group project where i actually carry, and i've got the kind of energy that makes Monday mornings feel like a Friday night. also aman sir if you're reading this -- <span class="u-highlight">big fan, no cap</span>. let's make magic happen.</p>
+                </div>
+            </div>
+
+            <div class="u-footer" style="font-size: 32px;">
+                YOU ALREADY KNOW<br>I'M <span style="color:#eaff00;">THAT</span> GUY.<br>
+                <span style="font-size: 16px; color: #fff; text-shadow:none; letter-spacing: 2px;">( THE ONE WHO ACTUALLY SHOWS UP AND DELIVERS )</span>
+                
+                <div class="u-contact">
+                    <span>BHOPAL</span>
+                    <a href="tel:+916388805882">6388805882</a>
+                    <a href="https://instagram.com/tsilentk">@tsilentk</a>
+                    <a href="mailto:suhail.akhtar.tech@gmail.com">HIT ME UP</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="download-btn no-print" id="downloadBtn" onclick="downloadPDF()">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        DOWNLOAD PDF
+    </button>
+
+    <script>
+        const toggle = document.getElementById('vibeToggle');
+        const labelPro = document.getElementById('labelPro');
+        const labelOff = document.getElementById('labelOff');
+        const viewPro = document.getElementById('view-pro');
+        const viewUnhinged = document.getElementById('view-unhinged');
+
+        toggle.addEventListener('change', function() {
+            if (this.checked) {
+                labelPro.classList.remove('active');
+                labelOff.classList.add('active');
+                viewPro.classList.remove('active');
+                viewUnhinged.classList.add('active');
+            } else {
+                labelOff.classList.remove('active');
+                labelPro.classList.add('active');
+                viewUnhinged.classList.remove('active');
+                viewPro.classList.add('active');
+            }
+        });
+
+        async function downloadPDF() {
+            const btn = document.getElementById('downloadBtn');
+            btn.classList.add('loading');
+            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> GENERATING...';
+
+            try {
+                // Temporarily show BOTH views on screen
+                viewPro.style.display = 'block';
+                viewPro.style.opacity = '1';
+                viewUnhinged.style.display = 'block';
+                viewUnhinged.style.opacity = '1';
+
+                await new Promise(r => setTimeout(r, 500));
+
+                const proPage = document.querySelector('#view-pro .a4-page');
+                const unhingedPage = document.querySelector('#view-unhinged .a4-page');
+
+                // Capture Professional page
+                const canvas1 = await html2canvas(proPage, {
+                    scale: 2, useCORS: true, logging: false, backgroundColor: '#080808'
+                });
+
+                // Capture OFF/BEAT page
+                const canvas2 = await html2canvas(unhingedPage, {
+                    scale: 2, useCORS: true, logging: false, backgroundColor: '#000000'
+                });
+
+                // Restore original toggle state
+                viewPro.style.display = '';
+                viewPro.style.opacity = '';
+                viewUnhinged.style.display = '';
+                viewUnhinged.style.opacity = '';
+
+                // Build 2-page PDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+
+                pdf.addImage(canvas1.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+                pdf.addPage();
+                pdf.addImage(canvas2.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+
+                pdf.save('Suhail_Akhtar_boAt_Resume.pdf');
+            } catch (err) {
+                console.error('PDF generation failed:', err);
+                alert('PDF failed: ' + err.message);
+                viewPro.style.display = '';
+                viewPro.style.opacity = '';
+                viewUnhinged.style.display = '';
+                viewUnhinged.style.opacity = '';
+            }
+
+            btn.classList.remove('loading');
+            btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> DOWNLOAD PDF';
+        }
+    </script>
+</body>
+</html>
